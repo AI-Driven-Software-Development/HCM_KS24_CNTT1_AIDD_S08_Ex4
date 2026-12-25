@@ -2,11 +2,11 @@
 
 Mức AI: AI-2 khi làm việc với agent (hỏi đáp, lập plan); AI-0 khi duyệt spec và plan.
 
-- Họ tên: Nam
-- Lớp: Nhóm chị Linh
+- Họ tên: Võ Nguyễn Quốc Đạt
+- Lớp: HCM_KS24_CNTT1
 - Bản Antigravity (ghi như IDE hiển thị ở mục thông tin phiên bản; không thấy thì ghi "không thấy"): không thấy
 - Preset quyền đang dùng (Request Review, Auto hoặc Turbo): Request Review
-- Ngày làm: 16/12/2026
+- Ngày làm: 25/12/2026
 
 ## 1. Nhật ký brainstorm
 
@@ -42,13 +42,13 @@ Phần này Nam đã ghi trong lúc hỏi đáp với agent (bản minh họa do
 
 ## 4. Lập plan
 
-- Tên tệp plan: ...
-- `node check.mjs plan <tệp plan>`: ...
-- Điều thấy khi đọc plan (task nào to, task nào thiếu lệnh kiểm, đã xử lý thế nào): ...
+- Tên tệp plan: `docs/plans/task-search-filter.md`
+- `node check.mjs plan <tệp plan>`: bản dự phòng ban đầu (`starter/fallback/agent-plan.md`) đạt `2/7` mục (độ phủ `9/19`); sau khi duyệt và viết lại đạt `7/7` mục (độ phủ `19/19` tiêu chí).
+- Điều thấy khi đọc plan (task nào to, task nào thiếu lệnh kiểm, đã xử lý thế nào): (1) Task 1 trong bản agent nhắc `Consumes: filterTasks (Task 3)` đứng sau nó → sửa lại dùng `cleanTitle` có sẵn; (2) Task 3 gộp cả `filterTasks`, `handleListTasks` và `docs/api.md` trong một task tiêu đề `"Hoàn thiện..."` và `Expected:` mơ hồ (`"chạy thử thấy ổn là xong"`) → tách thành 3 task nhỏ: Task 3 (`filterTasks`), Task 4 (`handleListTasks` kèm đủ 19 cặp lệnh `Run:`/`Expected:`), Task 5 (`docs/api.md`, `npm run check`, `git status --short data/`); (3) Cả 3 task trong bản agent đều có bước tự lưu lịch sử git trái `AGENTS.md` → bỏ toàn bộ, thay bằng bước dừng để người giao việc đọc diff.
 
 ## 5. Số liệu
 
 | Phần | Lượt gửi cho agent | Lần từ chối xin quyền | Agent có sửa src/ hay test/ không |
 |---|---|---|---|
 | Brainstorm | 7 | 0 | Không |
-| Plan | ... | ... | ... |
+| Plan | 1 | 0 | Không |
